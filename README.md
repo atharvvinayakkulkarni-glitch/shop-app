@@ -1,50 +1,73 @@
-# Welcome to your Expo app 👋
+Shopping App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is a shopping app for mobile devices, made with React Native and Expo. It lets you find products, manage your cart easily, and log in securely. You can look for things you like or check on what you’ve bought before. The goal is to keep everything simple and easy to use.
 
-## Get started
+Main Features
 
-1. Install dependencies
+I’ve built this app with you in mind. Here’s what you can do:
 
-   ```bash
-   npm install
-   ```
+* Browse Products: Explore our product catalog with a clean, intuitive interface. Each product displays real-time stock status and current discount information so you know exactly what you’re getting.
+* Detailed Product Views: Get all the information you need before making a decision. View comprehensive descriptions, customer ratings, stock availability, and see the original price alongside discounted prices for complete transparency.
+* Manage Your Cart: Add items, adjust quantities on the fly, and watch your total update in real-time. Your shopping session is saved, so you can come back anytime.
+* Secure Authentication: Sign in securely with your Google account through Firebase. Your account keeps track of your profile information and purchase history.
+* Track Your Orders: Visit your profile to see all your past purchases, shipping information, and total spending. Everything you need in one place.
+* Beautiful Design: We’ve carefully crafted every pixel to ensure the app looks great on any device. The interface adapts perfectly to your screen, and typography is optimized for comfortable reading.
 
-2. Start the app
+Technology Behind the App
 
-   ```bash
-   npx expo start
-   ```
+We’ve chosen modern, reliable tools to build this application:
 
-In the output, you'll find options to open the app in a
+* React Native & Expo: Cross-platform mobile development that works seamlessly on Android and iOS.
+* Expo Router: File-based routing for intuitive navigation throughout the app.
+* State Management: React Context API for cart and authentication, with TanStack React Query handling data fetching and caching efficiently.
+* Firebase Authentication: Secure, industry-standard authentication with Google Sign-in integration.
+* Custom Styling: Carefully designed UI components using React Native StyleSheet for a polished, professional look.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Getting Started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+What You’ll Need
 
-## Get a fresh project
+Before you begin, make sure you have these tools installed:
 
-When you're ready, run:
+* Node.js (LTS version recommended)
+* Git for version control
+* Expo CLI for running the development server
 
-```bash
-npm run reset-project
-```
+Setting Things Up
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Follow these simple steps to get the app running locally:
 
-## Learn more
+1. Navigate to the project directory:
 
-To learn more about developing your project with Expo, look at the following resources:
+cd shopping-app
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Install all required dependencies:
 
-## Join the community
+npm install
 
-Join our community of developers creating universal apps.
+1. Configure Firebase authentication:
+  * Place your google-services.json file (for Android) in the appropriate directory
+  * For iOS, ensure GoogleService-Info.plist is properly configured
+  * Update the Google Sign-in webClientId in the auth/AuthContext.tsx file with your credentials
+2. Start the development server:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+npx expo start
+
+Running the App
+
+Once the development server is running, you have several options:
+
+* Press a to launch on an Android Emulator
+* Press i to launch on an iOS Simulator
+* Scan the QR code displayed in your terminal using the Expo Go app on your physical device for instant testing
+
+Project Organization
+
+Here’s how the project is structured to help you navigate the codebase:
+
+* app/ - Navigation layers and screen components, including tab-based navigation and dynamic product detail pages
+* auth/ - Firebase authentication setup and context for managing user login state
+* components/ - Reusable UI components including custom icons, themed views, and scrolling animations
+* context/ - State management providers for cart items and user authentication
+* hooks/ - Custom React hooks for fetching products, managing theme colors, and other utilities
+* types/ - TypeScript type definitions for products, cart items, and API responses
